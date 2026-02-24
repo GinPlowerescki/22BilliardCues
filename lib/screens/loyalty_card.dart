@@ -221,14 +221,16 @@ class _LoyaltyCardScreenState extends State<LoyaltyCardScreen>
   }
 
   Widget _buildCardFront() {
-    return Stack(
+    return AspectRatio(
+      aspectRatio: 335 / 171,
+      child: Stack(
       children: [
         ClipRRect(
           borderRadius: BorderRadius.circular(16),
           child: Image.asset(
             'assets/images/loyalty_card.png',
             width: double.infinity,
-            height: 160,
+            height: double.infinity,
             fit: BoxFit.cover,
           ),
         ),
@@ -270,13 +272,15 @@ class _LoyaltyCardScreenState extends State<LoyaltyCardScreen>
               color: Colors.white.withValues(alpha: 0.5), size: 28),
         ),
       ],
+      ),
     );
   }
 
   Widget _buildCardBack() {
-    return Container(
+    return AspectRatio(
+      aspectRatio: 335 / 171,
+      child: Container(
       width: double.infinity,
-      height: 160,
       decoration: BoxDecoration(
         color: const Color(0xFF1A1020),
         borderRadius: BorderRadius.circular(16),
@@ -323,6 +327,7 @@ class _LoyaltyCardScreenState extends State<LoyaltyCardScreen>
             ],
           ),
         ],
+      ),
       ),
     );
   }

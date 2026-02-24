@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import '../bottom_nav.dart';
@@ -45,67 +46,6 @@ class _PromotionsScreenState extends State<PromotionsScreen> {
     super.dispose();
   }
 
-  void _showDetails(BuildContext context, int index) {
-    final promo = _promos[index];
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: const Color(0xFF1A1020),
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      builder: (_) => Padding(
-        padding: const EdgeInsets.fromLTRB(24, 20, 24, 32),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Center(
-              child: Container(
-                width: 40,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: Colors.white24,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-            ),
-            const SizedBox(height: 16),
-            Text(promo.$1,
-                style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold)),
-            const SizedBox(height: 10),
-            Text(promo.$3,
-                style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.75),
-                    fontSize: 15)),
-            const SizedBox(height: 24),
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                  Navigator.pushNamed(context, '/booking');
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF00C2C8),
-                  foregroundColor: Colors.black,
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12)),
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                ),
-                child: const Text('Book a Table',
-                    style:
-                        TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -133,13 +73,11 @@ class _PromotionsScreenState extends State<PromotionsScreen> {
                   child: PageView.builder(
                     controller: _ctrl,
                     itemCount: _promos.length,
-                    itemBuilder: (_, i) => GestureDetector(
-                      onTap: () => _showDetails(context, i),
-                      child: _PromoCard(
-                        title: _promos[i].$1,
-                        desc: _promos[i].$2,
-                        image: _promos[i].$4,
-                      ),
+                    itemBuilder: (_, i) => _PromoCard(
+                      title: _promos[i].$1,
+                      desc: _promos[i].$2,
+                      details: _promos[i].$3,
+                      image: _promos[i].$4,
                     ),
                   ),
                 ),
@@ -166,13 +104,55 @@ class _PromotionsScreenState extends State<PromotionsScreen> {
   }
 }
 
-class _PromoCard extends StatelessWidget {
+class _PromoCard extends StatefulWidget {
   final String title;
   final String desc;
+  final String details;
   final String image;
 
-  const _PromoCard(
-      {required this.title, required this.desc, required this.image});
+  const _PromoCard({
+    required this.title,
+    required this.desc,
+    required this.details,
+    required this.image,
+  });
+
+  @override
+  State<_PromoCard> createState() => _PromoCardState();
+}
+
+class _PromoCardState extends State<_PromoCard>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _flipCtrl;
+  late final Animation<double> _flipAnim;
+  bool _showBack = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _flipCtrl = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 400),
+    );
+    _flipAnim = Tween<double>(begin: 0, end: 1).animate(
+      CurvedAnimation(parent: _flipCtrl, curve: Curves.easeInOut),
+    );
+  }
+
+  @override
+  void dispose() {
+    _flipCtrl.dispose();
+    super.dispose();
+  }
+
+  void _flip() {
+    if (_showBack) {
+      _flipCtrl.reverse();
+    } else {
+      _flipCtrl.forward();
+    }
+    setState(() => _showBack = !_showBack);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -181,45 +161,122 @@ class _PromoCard extends StatelessWidget {
       child: Column(
         children: [
           Expanded(
-            child: Stack(
-              children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(18),
-                  child: Image.asset(image,
-                      fit: BoxFit.cover, width: double.infinity),
-                ),
-                Positioned(
-                  bottom: 12,
-                  right: 12,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 12, vertical: 6),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF00C2C8),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: const Text('Tap for details',
-                        style: TextStyle(
-                            color: Colors.black,
-                            fontSize: 11,
-                            fontWeight: FontWeight.bold)),
-                  ),
-                ),
-              ],
+            child: GestureDetector(
+              onTap: _flip,
+              child: AnimatedBuilder(
+                animation: _flipAnim,
+                builder: (_, __) {
+                  final angle = _flipAnim.value * pi;
+                  final isBack = angle > pi / 2;
+                  return Transform(
+                    alignment: Alignment.center,
+                    transform: Matrix4.identity()
+                      ..setEntry(3, 2, 0.001)
+                      ..rotateY(angle),
+                    child: isBack
+                        ? Transform(
+                            alignment: Alignment.center,
+                            transform: Matrix4.identity()..rotateY(pi),
+                            child: _buildBack(context),
+                          )
+                        : _buildFront(),
+                  );
+                },
+              ),
             ),
           ),
-          const SizedBox(height: 16),
-          Text(title,
+          const SizedBox(height: 14),
+          Text(widget.title,
               style: const TextStyle(
                   color: Colors.white,
                   fontSize: 20,
                   fontWeight: FontWeight.bold)),
           const SizedBox(height: 6),
-          Text(desc,
+          Text(widget.desc,
               style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.7), fontSize: 14),
               textAlign: TextAlign.center),
-          const SizedBox(height: 8),
+          const SizedBox(height: 6),
+          Text(
+            _showBack ? 'Tap to flip back' : 'Tap to see details',
+            style: TextStyle(
+                color: Colors.white.withValues(alpha: 0.4), fontSize: 11),
+          ),
+          const SizedBox(height: 4),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildFront() {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(18),
+      child: Image.asset(widget.image,
+          fit: BoxFit.cover,
+          width: double.infinity,
+          height: double.infinity),
+    );
+  }
+
+  Widget _buildBack(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: const Color(0xFF1A1020),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(
+            color: const Color(0xFF00C2C8).withValues(alpha: 0.4)),
+      ),
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            padding:
+                const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            decoration: BoxDecoration(
+              color: const Color(0xFF00C2C8).withValues(alpha: 0.15),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(
+                  color: const Color(0xFF00C2C8).withValues(alpha: 0.5)),
+            ),
+            child: const Text('PROMO',
+                style: TextStyle(
+                    color: Color(0xFF00C2C8),
+                    fontSize: 11,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 1.5)),
+          ),
+          const SizedBox(height: 14),
+          Text(widget.title,
+              style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold)),
+          const SizedBox(height: 12),
+          Text(widget.details,
+              style: TextStyle(
+                  color: Colors.white.withValues(alpha: 0.75),
+                  fontSize: 15,
+                  height: 1.5)),
+          const Spacer(),
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton(
+              onPressed: () => Navigator.pushNamed(context, '/booking'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFF00C2C8),
+                foregroundColor: Colors.black,
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12)),
+                padding: const EdgeInsets.symmetric(vertical: 14),
+              ),
+              child: const Text('Book a Table',
+                  style: TextStyle(
+                      fontSize: 15, fontWeight: FontWeight.bold)),
+            ),
+          ),
         ],
       ),
     );
