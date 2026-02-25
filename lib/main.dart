@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'screens/splash.dart';
 import 'screens/onboarding.dart';
+import 'screens/login.dart';
+import 'screens/profile.dart';
 import 'screens/main_menu.dart';
 import 'screens/promotions.dart';
 import 'screens/price_list.dart';
@@ -42,6 +44,8 @@ class BilliardCuesApp extends StatelessWidget {
       routes: {
         '/splash': (_) => const SplashScreen(),
         '/onboarding': (_) => const OnboardingScreen(),
+        '/login': (_) => const LoginScreen(),
+        '/profile': (_) => const ProfileScreen(),
         '/menu': (_) => const MainMenuScreen(),
         '/promotions': (_) => const PromotionsScreen(),
         '/pricelist': (_) => const PriceListScreen(),

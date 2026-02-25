@@ -160,7 +160,8 @@ class _PromoCardState extends State<_PromoCard>
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
       child: Column(
         children: [
-          Expanded(
+          AspectRatio(
+            aspectRatio: 1.0,
             child: GestureDetector(
               onTap: _flip,
               child: AnimatedBuilder(
@@ -189,12 +190,12 @@ class _PromoCardState extends State<_PromoCard>
           Text(widget.title,
               style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 20,
+                  fontSize: 22,
                   fontWeight: FontWeight.bold)),
           const SizedBox(height: 6),
           Text(widget.desc,
               style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.7), fontSize: 14),
+                  color: Colors.white.withValues(alpha: 0.7), fontSize: 16),
               textAlign: TextAlign.center),
           const SizedBox(height: 6),
           Text(
@@ -229,7 +230,7 @@ class _PromoCardState extends State<_PromoCard>
       ),
       padding: const EdgeInsets.all(24),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Container(
@@ -250,17 +251,19 @@ class _PromoCardState extends State<_PromoCard>
           ),
           const SizedBox(height: 14),
           Text(widget.title,
+              textAlign: TextAlign.center,
               style: const TextStyle(
                   color: Colors.white,
                   fontSize: 22,
                   fontWeight: FontWeight.bold)),
           const SizedBox(height: 12),
           Text(widget.details,
+              textAlign: TextAlign.center,
               style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.75),
                   fontSize: 15,
                   height: 1.5)),
-          const Spacer(),
+          const SizedBox(height: 24),
           SizedBox(
             width: double.infinity,
             child: ElevatedButton(

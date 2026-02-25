@@ -2,6 +2,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import '../bottom_nav.dart';
+import '../services/auth_service.dart';
 
 class LoyaltyCardScreen extends StatefulWidget {
   const LoyaltyCardScreen({super.key});
@@ -15,6 +16,7 @@ class _LoyaltyCardScreenState extends State<LoyaltyCardScreen>
   late final AnimationController _flipCtrl;
   late final Animation<double> _flipAnim;
   bool _showBack = false;
+  String _nick = '';
 
   static const _myCode = '22BILLIARDCUES-USER-001';
 
@@ -47,6 +49,12 @@ class _LoyaltyCardScreenState extends State<LoyaltyCardScreen>
     _flipAnim = Tween<double>(begin: 0, end: 1).animate(
       CurvedAnimation(parent: _flipCtrl, curve: Curves.easeInOut),
     );
+    _loadNick();
+  }
+
+  Future<void> _loadNick() async {
+    final nick = await AuthService.getNick();
+    if (mounted) setState(() => _nick = nick ?? '');
   }
 
   @override
@@ -107,14 +115,36 @@ class _LoyaltyCardScreenState extends State<LoyaltyCardScreen>
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Center(
-                    child: Text(
-                      'Loyalty Card',
-                      style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 26,
-                          fontWeight: FontWeight.bold),
-                    ),
+                  Row(
+                    children: [
+                      const Expanded(
+                        child: Text(
+                          'Loyalty Card',
+                          style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 26,
+                              fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                      GestureDetector(
+                        onTap: () async {
+                          await Navigator.pushNamed(context, '/profile');
+                          _loadNick();
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF1A1020),
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                                color: const Color(0xFF00C2C8)
+                                    .withValues(alpha: 0.4)),
+                          ),
+                          child: const Icon(Icons.person_outline,
+                              color: Color(0xFF00C2C8), size: 22),
+                        ),
+                      ),
+                    ],
                   ),
                   const SizedBox(height: 20),
 
@@ -369,6 +399,16 @@ class _LoyaltyCardScreenState extends State<LoyaltyCardScreen>
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                if (_nick.isNotEmpty) ...[
+                  Text(
+                    _nick,
+                    style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 13,
+                        fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 4),
+                ],
                 const Text(
                   'ROOKIE',
                   style: TextStyle(
