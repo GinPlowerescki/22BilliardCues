@@ -37,9 +37,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0D0810),
       body: Stack(
         children: [
+          SizedBox.expand(
+            child: Image.asset('assets/images/menu_bg.png', fit: BoxFit.cover),
+          ),
           PageView(
             controller: _ctrl,
             onPageChanged: (i) => setState(() => _page = i),

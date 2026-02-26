@@ -326,41 +326,52 @@ class _LoyaltyCardScreenState extends State<LoyaltyCardScreen>
           ),
           Positioned.fill(
             child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+              child: Row(
                 children: [
-                  // top row
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 4),
-                        decoration: BoxDecoration(
-                          color: Colors.black54,
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: const Text(
-                          'ROOKIE',
-                          style: TextStyle(
-                              color: Color(0xFF00C2C8),
-                              fontSize: 11,
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        if (_nick.isNotEmpty)
+                          Text(
+                            _nick.toUpperCase(),
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 18,
                               fontWeight: FontWeight.bold,
-                              letterSpacing: 1.2),
+                              letterSpacing: 0.5,
+                            ),
+                          ),
+                        const SizedBox(height: 6),
+                        const Text(
+                          'STATUS: ROOKIE',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                            letterSpacing: 0.3,
+                          ),
                         ),
-                      ),
-                      const Icon(Icons.qr_code_2,
-                          color: Colors.white54, size: 26),
-                    ],
+                        const SizedBox(height: 12),
+                        const Text(
+                          'Discount: 1%',
+                          style: TextStyle(color: Colors.white, fontSize: 13),
+                        ),
+                        const SizedBox(height: 2),
+                        const Text(
+                          'Cashback: 1%',
+                          style: TextStyle(color: Colors.white, fontSize: 13),
+                        ),
+                      ],
+                    ),
                   ),
-                  // bottom row
-                  Text(
-                    'Discount: 1%   ·   Cashback: 1%',
-                    style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.8),
-                        fontSize: 12),
+                  Image.asset(
+                    'assets/images/menu_logo.png',
+                    width: 76,
+                    height: 76,
+                    fit: BoxFit.contain,
                   ),
                 ],
               ),
