@@ -32,7 +32,10 @@ class _LiveScoreScreenState extends State<LiveScoreScreen> {
           SizedBox.expand(
               child: Image.asset('assets/images/livescore_bg.png',
                   fit: BoxFit.cover)),
-          SafeArea(
+          Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 480),
+              child: SafeArea(
             child: Column(
               children: [
                 Padding(
@@ -89,6 +92,8 @@ class _LiveScoreScreenState extends State<LiveScoreScreen> {
                   ),
                 ),
               ],
+            ),
+          ),
             ),
           ),
         ],

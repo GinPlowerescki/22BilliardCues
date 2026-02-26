@@ -74,7 +74,10 @@ class _RulesScreenState extends State<RulesScreen> {
           SizedBox.expand(
               child: Image.asset('assets/images/rules_bg.png',
                   fit: BoxFit.cover)),
-          SafeArea(
+          Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 480),
+              child: SafeArea(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -122,6 +125,8 @@ class _RulesScreenState extends State<RulesScreen> {
                   ),
                 ),
               ],
+            ),
+          ),
             ),
           ),
         ],

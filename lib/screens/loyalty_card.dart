@@ -111,7 +111,10 @@ class _LoyaltyCardScreenState extends State<LoyaltyCardScreen>
           SizedBox.expand(
               child: Image.asset('assets/images/loyalty_bg.png',
                   fit: BoxFit.cover)),
-          SafeArea(
+          Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 480),
+              child: SafeArea(
             child: SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
               child: Column(
@@ -301,6 +304,8 @@ class _LoyaltyCardScreenState extends State<LoyaltyCardScreen>
                   }),
                 ],
               ),
+            ),
+          ),
             ),
           ),
         ],

@@ -21,7 +21,10 @@ class PriceListScreen extends StatelessWidget {
           SizedBox.expand(
               child: Image.asset('assets/images/pricelist_bg.png',
                   fit: BoxFit.cover)),
-          SafeArea(
+          Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 480),
+              child: SafeArea(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
@@ -89,6 +92,8 @@ class PriceListScreen extends StatelessWidget {
                   ),
                 ),
               ],
+            ),
+          ),
             ),
           ),
         ],

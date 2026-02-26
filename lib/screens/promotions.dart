@@ -56,7 +56,10 @@ class _PromotionsScreenState extends State<PromotionsScreen> {
           SizedBox.expand(
               child: Image.asset('assets/images/menu_bg.png',
                   fit: BoxFit.cover)),
-          SafeArea(
+          Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 480),
+              child: SafeArea(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
@@ -105,6 +108,8 @@ class _PromotionsScreenState extends State<PromotionsScreen> {
                 ),
                 const SizedBox(height: 12),
               ],
+            ),
+          ),
             ),
           ),
         ],

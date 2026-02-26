@@ -105,7 +105,10 @@ class _QuestsScreenState extends State<QuestsScreen> {
           SizedBox.expand(
               child: Image.asset('assets/images/quests_bg.png',
                   fit: BoxFit.cover)),
-          SafeArea(
+          Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 480),
+              child: SafeArea(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -194,6 +197,8 @@ class _QuestsScreenState extends State<QuestsScreen> {
                         ),
                 ),
               ],
+            ),
+          ),
             ),
           ),
         ],

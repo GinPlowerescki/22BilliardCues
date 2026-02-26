@@ -114,7 +114,10 @@ class _QrCodeScreenState extends State<QrCodeScreen>
           SizedBox.expand(
               child: Image.asset('assets/images/qr_bg.png',
                   fit: BoxFit.cover)),
-          SafeArea(
+          Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 480),
+              child: SafeArea(
             child: Column(
               children: [
                 Padding(
@@ -158,6 +161,8 @@ class _QrCodeScreenState extends State<QrCodeScreen>
                   ),
                 ),
               ],
+            ),
+          ),
             ),
           ),
         ],

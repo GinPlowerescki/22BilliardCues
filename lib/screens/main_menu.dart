@@ -34,7 +34,10 @@ class MainMenuScreen extends StatelessWidget {
           SizedBox.expand(
             child: Image.asset('assets/images/menu_bg.png', fit: BoxFit.cover),
           ),
-          SafeArea(
+          Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 480),
+              child: SafeArea(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -95,6 +98,8 @@ class MainMenuScreen extends StatelessWidget {
                   ),
                 ),
               ],
+            ),
+          ),
             ),
           ),
         ],

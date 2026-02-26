@@ -94,7 +94,10 @@ class _BookingScreenState extends State<BookingScreen> {
           SizedBox.expand(
               child: Image.asset('assets/images/booking_bg.png',
                   fit: BoxFit.cover)),
-          SafeArea(
+          Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 480),
+              child: SafeArea(
             child: SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
               child: Column(
@@ -147,6 +150,8 @@ class _BookingScreenState extends State<BookingScreen> {
                   ),
                 ],
               ),
+            ),
+          ),
             ),
           ),
         ],
