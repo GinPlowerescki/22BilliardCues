@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import '../bottom_nav.dart';
+import '../services/auth_service.dart';
 import '../widgets/back_btn.dart';
 
 class QrCodeScreen extends StatefulWidget {
@@ -15,16 +16,25 @@ class _QrCodeScreenState extends State<QrCodeScreen>
     with WidgetsBindingObserver {
   bool _isScan = true;
   bool _scanned = false;
+  String _myCode = '';
+
   final _ctrl = MobileScannerController(
     detectionSpeed: DetectionSpeed.noDuplicates,
   );
 
-  static const _myCode = '22BILLIARDCUES-USER-001';
+  // ── Change this word to whatever activation codeword you want ─────────────
+  static const _tableActivationCode = 'TABLE-ACTIVATE-22BC';
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _loadMyCode();
+  }
+
+  Future<void> _loadMyCode() async {
+    final code = await AuthService.getUserCode();
+    if (mounted) setState(() => _myCode = code);
   }
 
   @override
@@ -47,62 +57,74 @@ class _QrCodeScreenState extends State<QrCodeScreen>
   void _onDetect(BarcodeCapture capture) {
     if (_scanned) return;
     final code = capture.barcodes.firstOrNull?.rawValue;
-    if (code != null) {
-      setState(() => _scanned = true);
-      _ctrl.stop();
-      showDialog(
-        context: context,
-        barrierDismissible: false,
-        builder: (_) => AlertDialog(
-          backgroundColor: const Color(0xFF1A1020),
-          shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16)),
-          title: const Icon(Icons.check_circle,
-              color: Color(0xFF00C2C8), size: 48),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Text(
-                'Your table has been activated.',
-                style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'Enjoy the game!',
-                style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.7),
-                    fontSize: 14),
-                textAlign: TextAlign.center,
-              ),
-            ],
-          ),
-          actionsAlignment: MainAxisAlignment.center,
-          actions: [
-            ElevatedButton(
-              onPressed: () {
-                Navigator.pop(context);
-                setState(() => _scanned = false);
-                _ctrl.start();
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF00C2C8),
-                foregroundColor: Colors.black,
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10)),
-                padding: const EdgeInsets.symmetric(
-                    horizontal: 40, vertical: 12),
-              ),
-              child: const Text('Okay',
-                  style: TextStyle(fontWeight: FontWeight.bold)),
+    if (code == null) return;
+
+    setState(() => _scanned = true);
+    _ctrl.stop();
+
+    final isValid = code.trim() == _tableActivationCode;
+    _showResultDialog(isValid);
+  }
+
+  void _showResultDialog(bool isValid) {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => AlertDialog(
+        backgroundColor: const Color(0xFF1A1020),
+        shape:
+            RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        title: Icon(
+          isValid ? Icons.check_circle : Icons.cancel,
+          color: isValid ? const Color(0xFF00C2C8) : const Color(0xFFEF4A4C),
+          size: 48,
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              isValid ? 'Table Activated!' : 'Invalid QR Code',
+              style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              isValid
+                  ? 'Your session has started.\nEnjoy the game!'
+                  : 'This QR code is not recognized.\nPlease use the club\'s activation code.',
+              style: TextStyle(
+                  color: Colors.white.withValues(alpha: 0.7), fontSize: 14),
+              textAlign: TextAlign.center,
             ),
           ],
         ),
-      );
-    }
+        actionsAlignment: MainAxisAlignment.center,
+        actions: [
+          ElevatedButton(
+            onPressed: () {
+              Navigator.pop(context);
+              setState(() => _scanned = false);
+              _ctrl.start();
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: isValid
+                  ? const Color(0xFF00C2C8)
+                  : const Color(0xFFEF4A4C),
+              foregroundColor: Colors.black,
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10)),
+              padding: const EdgeInsets.symmetric(
+                  horizontal: 40, vertical: 12),
+            ),
+            child: Text(isValid ? 'Enjoy!' : 'Try Again',
+                style: const TextStyle(fontWeight: FontWeight.bold)),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -118,51 +140,51 @@ class _QrCodeScreenState extends State<QrCodeScreen>
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 480),
               child: SafeArea(
-            child: Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
-                  child: Row(
-                    children: [
-                      const BackBtn(),
-                      const SizedBox(width: 12),
-                      const Expanded(
-                        child: Text('QR Code',
-                            style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 26,
-                                fontWeight: FontWeight.bold)),
+                child: Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
+                      child: Row(
+                        children: [
+                          const BackBtn(),
+                          const SizedBox(width: 12),
+                          const Expanded(
+                            child: Text('QR Code',
+                                style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 26,
+                                    fontWeight: FontWeight.bold)),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
+                    ),
+                    Expanded(
+                      child: _isScan ? _buildScanner() : _buildMyQr(),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+                      child: Row(
+                        children: [
+                          Expanded(
+                              child: _tabBtn('Scan', _isScan, () {
+                            setState(() {
+                              _isScan = true;
+                              _scanned = false;
+                            });
+                            _ctrl.start();
+                          })),
+                          const SizedBox(width: 12),
+                          Expanded(
+                              child: _tabBtn('My QR Code', !_isScan, () {
+                            setState(() => _isScan = false);
+                            _ctrl.stop();
+                          })),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
-                Expanded(
-                  child: _isScan ? _buildScanner() : _buildMyQr(),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-                  child: Row(
-                    children: [
-                      Expanded(
-                          child: _tabBtn('Scan', _isScan, () {
-                        setState(() {
-                          _isScan = true;
-                          _scanned = false;
-                        });
-                        _ctrl.start();
-                      })),
-                      const SizedBox(width: 12),
-                      Expanded(
-                          child: _tabBtn('My QR Code', !_isScan, () {
-                        setState(() => _isScan = false);
-                        _ctrl.stop();
-                      })),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
+              ),
             ),
           ),
         ],
@@ -228,6 +250,11 @@ class _QrCodeScreenState extends State<QrCodeScreen>
   }
 
   Widget _buildMyQr() {
+    if (_myCode.isEmpty) {
+      return const Center(
+        child: CircularProgressIndicator(color: Color(0xFF00C2C8)),
+      );
+    }
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,

@@ -174,6 +174,7 @@ class _PromoCardState extends State<_PromoCard>
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
       child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           AspectRatio(
             aspectRatio: 1.0,

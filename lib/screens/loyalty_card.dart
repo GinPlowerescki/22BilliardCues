@@ -18,8 +18,7 @@ class _LoyaltyCardScreenState extends State<LoyaltyCardScreen>
   late final Animation<double> _flipAnim;
   bool _showBack = false;
   String _nick = '';
-
-  static const _myCode = '22BILLIARDCUES-USER-001';
+  String _myCode = '';
 
   // current points out of 1500 (next level)
   static const double _points = 450;
@@ -55,7 +54,13 @@ class _LoyaltyCardScreenState extends State<LoyaltyCardScreen>
 
   Future<void> _loadNick() async {
     final nick = await AuthService.getNick();
-    if (mounted) setState(() => _nick = nick ?? '');
+    final code = await AuthService.getUserCode();
+    if (mounted) {
+      setState(() {
+        _nick = nick ?? '';
+        _myCode = code;
+      });
+    }
   }
 
   @override

@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthService {
@@ -5,6 +6,7 @@ class AuthService {
   static const _kPassword = 'user_password';
   static const _kLoggedIn = 'user_logged_in';
   static const _kOnboardingSeen = 'onboarding_seen';
+  static const _kUserCode = 'user_qr_code';
 
   static Future<bool> isLoggedIn() async {
     final prefs = await SharedPreferences.getInstance();
@@ -24,6 +26,23 @@ class AuthService {
   static Future<String?> getNick() async {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getString(_kNick);
+  }
+
+  /// Returns the user's unique QR code. Generated once and persisted.
+  static Future<String> getUserCode() async {
+    final prefs = await SharedPreferences.getInstance();
+    var code = prefs.getString(_kUserCode);
+    if (code == null) {
+      final rng = Random.secure();
+      final bytes = List.generate(8, (_) => rng.nextInt(256));
+      final hex = bytes
+          .map((b) => b.toRadixString(16).padLeft(2, '0'))
+          .join()
+          .toUpperCase();
+      code = '22BC-${hex.substring(0, 8)}-${hex.substring(8)}';
+      await prefs.setString(_kUserCode, code);
+    }
+    return code;
   }
 
   /// Returns null on success, or an error message string.
@@ -81,6 +100,7 @@ class AuthService {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_kNick);
     await prefs.remove(_kPassword);
+    await prefs.remove(_kUserCode);
     await prefs.setBool(_kLoggedIn, false);
   }
 }

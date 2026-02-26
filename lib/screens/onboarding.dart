@@ -117,8 +117,11 @@ class _OnboardingImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final maxSize =
-        (MediaQuery.of(context).size.width - 48).clamp(0.0, 365.0);
+    final size = MediaQuery.of(context).size;
+    final small = size.height < 700;
+    final maxSize = small
+        ? (size.width - 48).clamp(0.0, 210.0)
+        : (size.width - 48).clamp(0.0, 320.0);
     return Center(
       child: ClipRRect(
         borderRadius: BorderRadius.circular(20),
@@ -139,19 +142,24 @@ class _Page1 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final h = MediaQuery.of(context).size.height;
+    final small = h < 700;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 60, 24, 160),
+      padding: EdgeInsets.fromLTRB(24, small ? 36.0 : 60.0, 24, small ? 120.0 : 160.0),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text('Welcome to',
               style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.8), fontSize: 16)),
+                  color: Colors.white.withValues(alpha: 0.8),
+                  fontSize: small ? 14.0 : 16.0)),
           const SizedBox(height: 4),
           RichText(
-            text: const TextSpan(
-              style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
-              children: [
+            text: TextSpan(
+              style: TextStyle(
+                  fontSize: small ? 24.0 : 28.0,
+                  fontWeight: FontWeight.bold),
+              children: const [
                 TextSpan(
                     text: '22 Billiard',
                     style: TextStyle(color: Colors.white)),
@@ -161,16 +169,18 @@ class _Page1 extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 6),
+          SizedBox(height: small ? 4.0 : 6.0),
           Text('Master the Table',
               style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.6), fontSize: 14)),
-          const SizedBox(height: 28),
+                  color: Colors.white.withValues(alpha: 0.6),
+                  fontSize: small ? 12.0 : 14.0)),
+          SizedBox(height: small ? 16.0 : 28.0),
           const _OnboardingImage('assets/images/onboarding_1.png'),
-          const SizedBox(height: 20),
+          SizedBox(height: small ? 12.0 : 20.0),
           Text('Book tables in seconds and track\nyour progress.',
               style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.8), fontSize: 14),
+                  color: Colors.white.withValues(alpha: 0.8),
+                  fontSize: small ? 13.0 : 14.0),
               textAlign: TextAlign.center),
         ],
       ),
@@ -184,22 +194,25 @@ class _Page2 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final h = MediaQuery.of(context).size.height;
+    final small = h < 700;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 60, 24, 160),
+      padding: EdgeInsets.fromLTRB(24, small ? 36.0 : 60.0, 24, small ? 120.0 : 160.0),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Text('Exclusive Perks',
+          Text('Exclusive Perks',
               style: TextStyle(
                   color: Colors.white,
-                  fontSize: 26,
+                  fontSize: small ? 22.0 : 26.0,
                   fontWeight: FontWeight.bold)),
-          const SizedBox(height: 28),
+          SizedBox(height: small ? 16.0 : 28.0),
           const _OnboardingImage('assets/images/onboarding_2.png'),
-          const SizedBox(height: 20),
+          SizedBox(height: small ? 12.0 : 20.0),
           Text('Get double bonuses and special\nnight rates.',
               style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.8), fontSize: 14),
+                  color: Colors.white.withValues(alpha: 0.8),
+                  fontSize: small ? 13.0 : 14.0),
               textAlign: TextAlign.center),
         ],
       ),
@@ -213,22 +226,25 @@ class _Page3 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final h = MediaQuery.of(context).size.height;
+    final small = h < 700;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 60, 24, 160),
+      padding: EdgeInsets.fromLTRB(24, small ? 36.0 : 60.0, 24, small ? 120.0 : 160.0),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Text('Unlock Rewards',
+          Text('Unlock Rewards',
               style: TextStyle(
                   color: Colors.white,
-                  fontSize: 26,
+                  fontSize: small ? 22.0 : 26.0,
                   fontWeight: FontWeight.bold)),
-          const SizedBox(height: 28),
+          SizedBox(height: small ? 16.0 : 28.0),
           const _OnboardingImage('assets/images/onboarding_3.png'),
-          const SizedBox(height: 20),
+          SizedBox(height: small ? 12.0 : 20.0),
           Text('Complete challenges and level up\nyour loyalty status.',
               style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.8), fontSize: 14),
+                  color: Colors.white.withValues(alpha: 0.8),
+                  fontSize: small ? 13.0 : 14.0),
               textAlign: TextAlign.center),
         ],
       ),
