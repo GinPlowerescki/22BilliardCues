@@ -25,6 +25,55 @@ void main() {
   runApp(const BilliardCuesApp());
 }
 
+Route<dynamic> _buildRoute(RouteSettings settings) {
+  const routes = <String, Widget Function(BuildContext)>{
+    '/splash': _splash,
+    '/onboarding': _onboarding,
+    '/login': _login,
+    '/profile': _profile,
+    '/menu': _menu,
+    '/promotions': _promotions,
+    '/pricelist': _pricelist,
+    '/booking': _booking,
+    '/qr': _qr,
+    '/rules': _rules,
+    '/tournaments': _tournaments,
+    '/loyalty': _loyalty,
+    '/livescore': _livescore,
+    '/quests': _quests,
+  };
+
+  final builder = routes[settings.name] ?? routes['/splash']!;
+
+  return PageRouteBuilder(
+    settings: settings,
+    pageBuilder: (ctx, _, __) => builder(ctx),
+    transitionDuration: const Duration(milliseconds: 280),
+    reverseTransitionDuration: const Duration(milliseconds: 280),
+    transitionsBuilder: (_, animation, __, child) {
+      return FadeTransition(
+        opacity: CurvedAnimation(parent: animation, curve: Curves.easeOut),
+        child: child,
+      );
+    },
+  );
+}
+
+Widget _splash(BuildContext _) => const SplashScreen();
+Widget _onboarding(BuildContext _) => const OnboardingScreen();
+Widget _login(BuildContext _) => const LoginScreen();
+Widget _profile(BuildContext _) => const ProfileScreen();
+Widget _menu(BuildContext _) => const MainMenuScreen();
+Widget _promotions(BuildContext _) => const PromotionsScreen();
+Widget _pricelist(BuildContext _) => const PriceListScreen();
+Widget _booking(BuildContext _) => const BookingScreen();
+Widget _qr(BuildContext _) => const QrCodeScreen();
+Widget _rules(BuildContext _) => const RulesScreen();
+Widget _tournaments(BuildContext _) => const TournamentsScreen();
+Widget _loyalty(BuildContext _) => const LoyaltyCardScreen();
+Widget _livescore(BuildContext _) => const LiveScoreScreen();
+Widget _quests(BuildContext _) => const QuestsScreen();
+
 class BilliardCuesApp extends StatelessWidget {
   const BilliardCuesApp({super.key});
 
@@ -41,22 +90,7 @@ class BilliardCuesApp extends StatelessWidget {
         ),
       ),
       initialRoute: '/splash',
-      routes: {
-        '/splash': (_) => const SplashScreen(),
-        '/onboarding': (_) => const OnboardingScreen(),
-        '/login': (_) => const LoginScreen(),
-        '/profile': (_) => const ProfileScreen(),
-        '/menu': (_) => const MainMenuScreen(),
-        '/promotions': (_) => const PromotionsScreen(),
-        '/pricelist': (_) => const PriceListScreen(),
-        '/booking': (_) => const BookingScreen(),
-        '/qr': (_) => const QrCodeScreen(),
-        '/rules': (_) => const RulesScreen(),
-        '/tournaments': (_) => const TournamentsScreen(),
-        '/loyalty': (_) => const LoyaltyCardScreen(),
-        '/livescore': (_) => const LiveScoreScreen(),
-        '/quests': (_) => const QuestsScreen(),
-      },
+      onGenerateRoute: _buildRoute,
     );
   }
 }

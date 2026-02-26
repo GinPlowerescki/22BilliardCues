@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../bottom_nav.dart';
+import '../widgets/back_btn.dart';
 
 class LiveScoreScreen extends StatefulWidget {
   const LiveScoreScreen({super.key});
@@ -25,6 +26,7 @@ class _LiveScoreScreenState extends State<LiveScoreScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      extendBody: true,
       body: Stack(
         children: [
           SizedBox.expand(
@@ -33,13 +35,21 @@ class _LiveScoreScreenState extends State<LiveScoreScreen> {
           SafeArea(
             child: Column(
               children: [
-                const Padding(
-                  padding: EdgeInsets.fromLTRB(20, 20, 20, 24),
-                  child: Text('Live Score',
-                      style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 26,
-                          fontWeight: FontWeight.bold)),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
+                  child: Row(
+                    children: [
+                      const BackBtn(),
+                      const SizedBox(width: 12),
+                      const Expanded(
+                        child: Text('Live Score',
+                            style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 26,
+                                fontWeight: FontWeight.bold)),
+                      ),
+                    ],
+                  ),
                 ),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),

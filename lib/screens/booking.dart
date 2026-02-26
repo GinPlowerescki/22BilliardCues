@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../bottom_nav.dart';
+import '../widgets/back_btn.dart';
 
 class BookingScreen extends StatefulWidget {
   const BookingScreen({super.key});
@@ -87,6 +88,7 @@ class _BookingScreenState extends State<BookingScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      extendBody: true,
       body: Stack(
         children: [
           SizedBox.expand(
@@ -98,12 +100,18 @@ class _BookingScreenState extends State<BookingScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Center(
-                    child: Text('Book a Table',
-                        style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 26,
-                            fontWeight: FontWeight.bold)),
+                  Row(
+                    children: [
+                      const BackBtn(),
+                      const SizedBox(width: 12),
+                      const Expanded(
+                        child: Text('Book a Table',
+                            style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 26,
+                                fontWeight: FontWeight.bold)),
+                      ),
+                    ],
                   ),
                   const SizedBox(height: 28),
                   _label('Name'),

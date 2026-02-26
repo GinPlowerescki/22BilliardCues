@@ -155,7 +155,7 @@ class _Page1 extends StatelessWidget {
                     style: TextStyle(color: Colors.white)),
                 TextSpan(
                     text: 'Cues',
-                    style: TextStyle(color: Color(0xFF00C2C8))),
+                    style: TextStyle(color: Color(0xFFEF4A4C))),
               ],
             ),
           ),

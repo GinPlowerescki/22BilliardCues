@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../bottom_nav.dart';
+import '../widgets/back_btn.dart';
 
 class PriceListScreen extends StatelessWidget {
   const PriceListScreen({super.key});
@@ -14,6 +15,7 @@ class PriceListScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      extendBody: true,
       body: Stack(
         children: [
           SizedBox.expand(
@@ -23,14 +25,22 @@ class PriceListScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                const Padding(
-                  padding: EdgeInsets.fromLTRB(20, 24, 20, 32),
-                  child: Text(
-                    'Price List',
-                    style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 28,
-                        fontWeight: FontWeight.bold),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
+                  child: Row(
+                    children: [
+                      const BackBtn(),
+                      const SizedBox(width: 12),
+                      const Expanded(
+                        child: Text(
+                          'Price List',
+                          style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 28,
+                              fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 Expanded(

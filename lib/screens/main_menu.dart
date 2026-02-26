@@ -17,7 +17,18 @@ class MainMenuScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final h = MediaQuery.of(context).size.height;
+    final small = h < 700;
+    final nameSize = small ? 24.0 : 30.0;
+    final logoH = small ? 56.0 : 72.0;
+    final topGap = small ? 16.0 : 28.0;
+    final belowName = small ? 12.0 : 18.0;
+    final spacing = small ? 10.0 : 14.0;
+    final aspect = small ? 2.7 : 2.4;
+    final btnSize = small ? 14.0 : 16.0;
+
     return Scaffold(
+      extendBody: true,
       body: Stack(
         children: [
           SizedBox.expand(
@@ -25,30 +36,60 @@ class MainMenuScreen extends StatelessWidget {
           ),
           SafeArea(
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const SizedBox(height: 20),
-                Center(
-                  child: Image.asset('assets/images/menu_logo.png',
-                      height: 100),
+                SizedBox(height: topGap),
+                SizedBox(
+                  height: logoH,
+                  child: Image.asset(
+                    'assets/images/menu_logo.png',
+                    fit: BoxFit.contain,
+                  ),
                 ),
-                const SizedBox(height: 28),
+                const SizedBox(height: 8),
+                Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: '22 Billiard',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: nameSize,
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: 0.5,
+                        ),
+                      ),
+                      TextSpan(
+                        text: 'Cues',
+                        style: TextStyle(
+                          color: const Color(0xFFEF4A4C),
+                          fontSize: nameSize,
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: 0.5,
+                        ),
+                      ),
+                    ],
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+                SizedBox(height: belowName),
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20),
                     child: GridView.builder(
                       physics: const NeverScrollableScrollPhysics(),
-                      gridDelegate:
-                          const SliverGridDelegateWithFixedCrossAxisCount(
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 2,
-                        childAspectRatio: 3.0,
-                        mainAxisSpacing: 14,
-                        crossAxisSpacing: 14,
+                        childAspectRatio: aspect,
+                        mainAxisSpacing: spacing,
+                        crossAxisSpacing: spacing,
                       ),
                       itemCount: _items.length,
                       itemBuilder: (_, i) => _AnimButton(
                         label: _items[i].$1,
                         route: _items[i].$2,
                         delay: i * 70,
+                        fontSize: btnSize,
                       ),
                     ),
                   ),
@@ -67,9 +108,14 @@ class _AnimButton extends StatefulWidget {
   final String label;
   final String route;
   final int delay;
+  final double fontSize;
 
-  const _AnimButton(
-      {required this.label, required this.route, required this.delay});
+  const _AnimButton({
+    required this.label,
+    required this.route,
+    required this.delay,
+    required this.fontSize,
+  });
 
   @override
   State<_AnimButton> createState() => _AnimButtonState();
@@ -87,8 +133,7 @@ class _AnimButtonState extends State<_AnimButton>
     _ctrl = AnimationController(
         vsync: this, duration: const Duration(milliseconds: 450));
     _fade = CurvedAnimation(parent: _ctrl, curve: Curves.easeOut);
-    _slide = Tween<Offset>(
-            begin: const Offset(0, 0.35), end: Offset.zero)
+    _slide = Tween<Offset>(begin: const Offset(0, 0.35), end: Offset.zero)
         .animate(CurvedAnimation(parent: _ctrl, curve: Curves.easeOut));
     Future.delayed(Duration(milliseconds: widget.delay), () {
       if (mounted) _ctrl.forward();
@@ -121,9 +166,9 @@ class _AnimButtonState extends State<_AnimButton>
             alignment: Alignment.center,
             child: Text(
               widget.label,
-              style: const TextStyle(
+              style: TextStyle(
                 color: Colors.white,
-                fontSize: 14,
+                fontSize: widget.fontSize,
                 fontWeight: FontWeight.w600,
               ),
               textAlign: TextAlign.center,

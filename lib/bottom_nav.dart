@@ -34,43 +34,63 @@ class AppBottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: kBg,
-        border: Border(
-          top: BorderSide(color: Colors.white.withValues(alpha: 0.1), width: 0.5),
-        ),
-      ),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(0, 8, 0, 20),
       child: SafeArea(
         top: false,
-        child: SizedBox(
-          height: 60,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: List.generate(5, (i) {
-              return GestureDetector(
-                onTap: () {
-                  if (i == currentIndex) return;
-                  Navigator.pushNamedAndRemoveUntil(
-                    context,
-                    _routes[i],
-                    (r) => false,
-                  );
-                },
-                behavior: HitTestBehavior.opaque,
-                child: SizedBox(
-                  width: 64,
-                  child: Center(
-                    child: Image.asset(
-                      i == currentIndex ? _active[i] : _inactive[i],
-                      width: 28,
-                      height: 28,
-                    ),
-                  ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SizedBox(
+              width: 260,
+              height: 38,
+              child: Container(
+              decoration: BoxDecoration(
+                color: const Color(0xFF1A1020),
+                borderRadius: BorderRadius.circular(19),
+                border: Border.all(
+                  color: Colors.white.withValues(alpha: 0.12),
+                  width: 0.5,
                 ),
-              );
-            }),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.45),
+                    blurRadius: 20,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: List.generate(5, (i) {
+                  final isActive = i == currentIndex;
+                  return GestureDetector(
+                    onTap: () {
+                      if (isActive) return;
+                      Navigator.pushNamedAndRemoveUntil(
+                        context,
+                        _routes[i],
+                        (r) => false,
+                      );
+                    },
+                    behavior: HitTestBehavior.opaque,
+                    child: SizedBox(
+                      width: 30,
+                      height: 38,
+                      child: Center(
+                        child: Image.asset(
+                          isActive ? _active[i] : _inactive[i],
+                          width: 18,
+                          height: 18,
+                        ),
+                      ),
+                    ),
+                  );
+                }),
+              ),
+            ),
           ),
+          ],
         ),
       ),
     );

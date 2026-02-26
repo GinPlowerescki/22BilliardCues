@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../bottom_nav.dart';
+import '../widgets/back_btn.dart';
 
 class QuestsScreen extends StatefulWidget {
   const QuestsScreen({super.key});
@@ -98,6 +99,7 @@ class _QuestsScreenState extends State<QuestsScreen> {
             );
 
     return Scaffold(
+      extendBody: true,
       body: Stack(
         children: [
           SizedBox.expand(
@@ -112,6 +114,8 @@ class _QuestsScreenState extends State<QuestsScreen> {
                   padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
                   child: Row(
                     children: [
+                      const BackBtn(),
+                      const SizedBox(width: 12),
                       const Expanded(
                         child: Text('Quests',
                             style: TextStyle(

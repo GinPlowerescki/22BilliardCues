@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../bottom_nav.dart';
+import '../widgets/back_btn.dart';
 
 class RulesScreen extends StatefulWidget {
   const RulesScreen({super.key});
@@ -11,63 +12,116 @@ class RulesScreen extends StatefulWidget {
 class _RulesScreenState extends State<RulesScreen> {
   String? _open;
 
-  static const _snooker = '''The goal is to score more points than your opponent.
-
-Sequence: First, pot a red (1 pt), then any color. While reds are on the table, colors are spotted back after being potted.
-
-The End: When no reds remain, pot the colors in order: yellow (2), green (3), brown (4), blue (5), pink (6), and black (7). Now they stay down.
-
-Foul: If you miss the cue ball, your turn ends and your opponent gets penalty points.''';
-
-  static const _pool = '''Played with a white cue ball and 15 object balls.
-
-Goal: Pot all balls of your group (either "spots" or "solids"), then the black 8-ball last.
-
-Sequence: After the break, the first potted ball decides your group. You must only hit your group until the table is clear.
-
-The End: Only after all your balls are potted can you go for the black #8. Potting it too early is an instant loss.
-
-Foul: If the cue ball goes in or fails to hit any ball, your opponent gets "ball in hand" (places the cue ball anywhere).''';
+  static const _games = [
+    (
+      'Snooker',
+      [
+        'Pot a red ball (1 pt), then any colour ball.',
+        'Colours are re-spotted while reds remain on the table.',
+        'Once all reds are potted, pocket colours in order: yellow → green → brown → blue → pink → black.',
+        'The player with the most points when the black is finally potted wins.',
+        'Foul: missing the cue ball or hitting the wrong ball gives penalty points to your opponent.',
+      ]
+    ),
+    (
+      '8-Ball Pool',
+      [
+        'Two groups: solids (1–7) and stripes (9–15), plus the black 8-ball.',
+        'Your group is decided by the first ball potted after the break.',
+        'Pot all balls in your group, then legally pocket the 8-ball to win.',
+        'Potting the 8-ball before your group is cleared is an instant loss.',
+        'Foul: cue ball scratch or no contact gives your opponent ball-in-hand.',
+      ]
+    ),
+    (
+      '9-Ball Pool',
+      [
+        'Only balls 1–9 are used; the 1-ball must always be hit first.',
+        'The player who legally pockets the 9-ball wins the rack.',
+        'You may pocket other balls on the way to the 9, as long as you contact the lowest-numbered ball first.',
+        'Foul: missing the lowest ball or scratching gives your opponent ball-in-hand.',
+        'Push-out rule: after the break, the shooter may push out once, and the opponent may choose to shoot or pass.',
+      ]
+    ),
+    (
+      'Carom / 3-Cushion',
+      [
+        'Played on a pocketless table with 3 balls: white, yellow, and red.',
+        'Score a point by making your cue ball contact both object balls in one shot.',
+        'In 3-Cushion, the cue ball must touch at least 3 cushions before or during contact with the second object ball.',
+        'Innings alternate; the player who first reaches the agreed point total wins.',
+        'Miss or foul ends your inning; no points are deducted.',
+      ]
+    ),
+    (
+      'Russian Pyramid',
+      [
+        'Played with 15 numbered balls and a cue ball; balls are racked in a triangle.',
+        'Object balls score 1 point each; first player to reach 8 points wins.',
+        'You must call the pocket before each shot; a mis-called pot does not score.',
+        'The cue ball must be struck with the thin part of the cue (no masse shots allowed in casual play).',
+        'Foul: cue ball potted or driven off the table gives the opponent one ball back on the table.',
+      ]
+    ),
+  ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      extendBody: true,
       body: Stack(
         children: [
           SizedBox.expand(
               child: Image.asset('assets/images/rules_bg.png',
                   fit: BoxFit.cover)),
           SafeArea(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Center(
-                    child: Text('Rules',
-                        style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 28,
-                            fontWeight: FontWeight.bold)),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // ── Header ────────────────────────────────────────────────
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
+                  child: Row(
+                    children: [
+                      const BackBtn(),
+                      const SizedBox(width: 12),
+                      const Expanded(
+                        child: Text(
+                          'Rules',
+                          style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 26,
+                              fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 24),
-                  _GameSection(
-                    title: 'Snooker',
-                    rules: _snooker,
-                    isOpen: _open == 'Snooker',
-                    onToggle: (v) =>
-                        setState(() => _open = v ? 'Snooker' : null),
+                ),
+
+                const SizedBox(height: 16),
+
+                // ── Game list ─────────────────────────────────────────────
+                Expanded(
+                  child: ListView.separated(
+                    padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+                    itemCount: _games.length,
+                    separatorBuilder: (_, __) => const SizedBox(height: 12),
+                    itemBuilder: (_, i) {
+                      final game = _games[i];
+                      final name = game.$1;
+                      final rules = game.$2;
+                      final isOpen = _open == name;
+                      return _GameCard(
+                        title: name,
+                        rules: rules,
+                        isOpen: isOpen,
+                        onToggle: () =>
+                            setState(() => _open = isOpen ? null : name),
+                      );
+                    },
                   ),
-                  const SizedBox(height: 14),
-                  _GameSection(
-                    title: 'Pool',
-                    rules: _pool,
-                    isOpen: _open == 'Pool',
-                    onToggle: (v) =>
-                        setState(() => _open = v ? 'Pool' : null),
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ],
@@ -77,53 +131,50 @@ Foul: If the cue ball goes in or fails to hit any ball, your opponent gets "ball
   }
 }
 
-class _GameSection extends StatelessWidget {
+class _GameCard extends StatelessWidget {
   final String title;
-  final String rules;
+  final List<String> rules;
   final bool isOpen;
-  final ValueChanged<bool> onToggle;
+  final VoidCallback onToggle;
 
-  const _GameSection(
-      {required this.title,
-      required this.rules,
-      required this.isOpen,
-      required this.onToggle});
+  const _GameCard({
+    required this.title,
+    required this.rules,
+    required this.isOpen,
+    required this.onToggle,
+  });
 
   @override
   Widget build(BuildContext context) {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 250),
       decoration: BoxDecoration(
-        color: const Color(0xFF1A1020).withValues(alpha: 0.85),
+        color: const Color(0xFF1A1020).withValues(alpha: 0.88),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-            color: const Color(0xFF00C2C8).withValues(alpha: 0.3)),
+          color: isOpen
+              ? const Color(0xFF00C2C8).withValues(alpha: 0.55)
+              : const Color(0xFF00C2C8).withValues(alpha: 0.25),
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
-            child: Text(title,
-                style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.6),
-                    fontSize: 12)),
-          ),
           GestureDetector(
-            onTap: () => onToggle(!isOpen),
-            child: Container(
-              width: double.infinity,
+            onTap: onToggle,
+            behavior: HitTestBehavior.opaque,
+            child: Padding(
               padding:
-                  const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Expanded(
                     child: Text(
-                      'The goal is to score more...',
+                      title,
                       style: const TextStyle(
-                          color: Colors.white, fontSize: 14),
-                      overflow: TextOverflow.ellipsis,
+                          color: Colors.white,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600),
                     ),
                   ),
                   Icon(
@@ -138,13 +189,37 @@ class _GameSection extends StatelessWidget {
           ),
           if (isOpen)
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-              child: Text(
-                rules,
-                style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.85),
-                    fontSize: 13,
-                    height: 1.7),
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Divider(
+                      color: Colors.white.withValues(alpha: 0.1), height: 1),
+                  const SizedBox(height: 10),
+                  ...rules.map(
+                    (r) => Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text('• ',
+                              style: TextStyle(
+                                  color: Color(0xFF00C2C8), fontSize: 13)),
+                          Expanded(
+                            child: Text(
+                              r,
+                              style: TextStyle(
+                                  color:
+                                      Colors.white.withValues(alpha: 0.85),
+                                  fontSize: 13,
+                                  height: 1.6),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
         ],

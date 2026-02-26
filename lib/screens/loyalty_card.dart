@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import '../bottom_nav.dart';
 import '../services/auth_service.dart';
+import '../widgets/back_btn.dart';
 
 class LoyaltyCardScreen extends StatefulWidget {
   const LoyaltyCardScreen({super.key});
@@ -104,6 +105,7 @@ class _LoyaltyCardScreenState extends State<LoyaltyCardScreen>
     final progress = _points / _nextLevel;
 
     return Scaffold(
+      extendBody: true,
       body: Stack(
         children: [
           SizedBox.expand(
@@ -117,6 +119,8 @@ class _LoyaltyCardScreenState extends State<LoyaltyCardScreen>
                 children: [
                   Row(
                     children: [
+                      const BackBtn(),
+                      const SizedBox(width: 12),
                       const Expanded(
                         child: Text(
                           'Loyalty Card',
